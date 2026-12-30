@@ -1,0 +1,15 @@
+<template>
+  <header class="slds-media slds-media_center slds-has-flexi-truncate">
+    <div class="slds-media__figure">
+      <c-icon category={iconCategory} name={iconName} size="small"></c-icon>
+    </div>
+    <div class="slds-media__body">
+      <h2 class="slds-card__header-title">
+        <span>{heading}</span>
+      </h2>
+    </div>
+    <div class="slds-no-flex">
+      <slot name="actions"></slot>
+    </div>
+  </header>
+</template>

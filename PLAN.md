@@ -201,8 +201,8 @@ I'll start Phase 0 once you've answered these. If you'd rather I proceed on the 
 ### Styling approach
 - Use SLDS component (blueprint) classes plus SLDS utility classes for everything possible. No hex values, no overrides of SLDS colours or fonts.
 - Custom CSS is allowed only where SLDS has no class, kept in a single file (about 10 to 15 lines):
-  - `max-width: 700px` on the card;
-  - the 28px description indent.
+  - `max-width: 700px` on the card (the only remaining custom rule).
+  - The description indent no longer needs CSS: `slds-m-left_small slds-p-left_medium` (0.75rem + 1rem = 1.75rem).
 - Accepted differences from the Figma because of stock v1:
   - footnote text is 12px (`slds-text-body_small`) rather than 10px;
   - SLDS font stack rather than SF Pro.
@@ -220,3 +220,14 @@ I'll start Phase 0 once you've answered these. If you'd rather I proceed on the 
 - Consequence: **no per-component `.css` files**. Use SLDS classes, plus the one global stylesheet for the 700px cap and 28px indent. Revisit if that stops being enough.
 - Icon sprites are copied into `public/assets/icons/` (`utility-sprite.svg`, `action-sprite.svg`) and referenced through `import.meta.env.BASE_URL`, so they work under the Pages base path.
 - Verified with a headless Chrome screenshot. Not yet verified: StackBlitz, GitHub Pages.
+
+### Phase 1 status (UI built, uncommitted until reviewed)
+- Components built: `c-alerts-card`, `c-card-header`, `c-tabs-badged` / `c-tab-badged` / `c-tab-bar-badged`, `c-alert-list`, `c-listbox-row`, plus `c-icon` and `c-badge`.
+- Tab components are my own trimmed implementation of the `lightning-tabset` pattern (not a copy of its source). `licenses/` and `NOTICE.md` carry the Salesforce terms for that software.
+- Verified in headless Chrome against the dev server: layout vs. Figma, tab switching, lazy panel render, multi-expand, roving tabindex, arrow/Home/End keys, no console errors.
+- **"More" overflow:** tabs that don't fit collapse into a "More ▾" tab with a dropdown (SLDS `slds-tabs_default__overflow-button` + click-dropdown classes). Badges travel with their tab into the menu. The selected tab always stays in the bar (choosing an overflowed tab swaps it in). Recomputes on resize via `ResizeObserver`. Keyboard: arrows reach "More", ArrowDown opens the menu, arrows/Home/End move in it, Escape closes and returns focus, outside click closes.
+- Known differences from the base tabset: no vertical/scoped variants, icons or RTL; no `aria-controls` (cross-shadow-root id references trigger an LWC warning, so each panel has an `aria-label` instead).
+- The LWC plugin now only processes `src/modules/**`, so `src/styles/app.css` stays plain global CSS.
+- Not yet verified: production build under the Pages base path, StackBlitz, Pages deploy.
+- **Critical icon colour:** Figma's `Icon/Warning` (`#DD7A01`) has no SLDS equivalent (no icon-specific or semantic icon hook exists in SLDS 2.264.3). Use the palette step `--slds-g-color-warning-base-60` through `c-icon`'s `warning-60` variant. No hex, no custom alias.
+- **"More" button alignment and icon alignment:** fixed with stock utilities (`slds-button_reset slds-align-top` on the More button, `slds-grid` on row icon hosts).

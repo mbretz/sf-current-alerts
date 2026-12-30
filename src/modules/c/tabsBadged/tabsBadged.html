@@ -1,0 +1,11 @@
+<template>
+  <div class="slds-tabs_default">
+    <c-tab-bar-badged
+      tab-headers={headers}
+      selected-value={activeTabValue}
+      tablist-label={tablistLabel}
+      onselect={handleSelect}
+    ></c-tab-bar-badged>
+    <slot></slot>
+  </div>
+</template>

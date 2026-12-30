@@ -1,0 +1,16 @@
+<template>
+  <div class="slds-listbox slds-listbox_vertical" role="list">
+    <template for:each={rows} for:item="row">
+      <c-listbox-row
+        key={row.id}
+        role="listitem"
+        data-id={row.id}
+        label={row.title}
+        severity={row.severity}
+        description={row.description}
+        expanded={row.expanded}
+        ontoggle={handleToggle}
+      ></c-listbox-row>
+    </template>
+  </div>
+</template>

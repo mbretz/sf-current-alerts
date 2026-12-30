@@ -1,0 +1,32 @@
+<template>
+  <div class="slds-listbox__option slds-listbox__option_plain">
+    <template lwc:if={isExpandable}>
+      <button
+        type="button"
+        class="slds-button slds-button_reset slds-grid slds-grid_vertical-align-center"
+        aria-expanded={ariaExpanded}
+        onclick={handleToggle}
+      >
+        <c-icon name={chevronName} variant="default" class="slds-grid slds-m-right_small"></c-icon>
+        <c-icon name={iconName} variant={iconVariant} class="slds-grid slds-m-right_small"></c-icon>
+        <span class={labelClass}>{label}</span>
+      </button>
+    </template>
+    <template lwc:else>
+      <div class="slds-grid slds-grid_vertical-align-center">
+        <c-icon name="chevronright" variant="default" class="slds-grid slds-m-right_small slds-hidden"></c-icon>
+        <c-icon name={iconName} variant={iconVariant} class="slds-grid slds-m-right_small"></c-icon>
+        <span class={labelClass}>{label}</span>
+      </div>
+    </template>
+    <template lwc:if={isExpandable}>
+      <!-- Indent = chevron (1rem, p-left_medium) + gap (0.75rem, m-left_small), aligning under the severity icon. -->
+      <div class="slds-m-left_small slds-p-left_medium slds-text-body_small">
+        <p>{hintText}</p>
+        <template lwc:if={showDescription}>
+          <p class="slds-m-top_x-small">{description}</p>
+        </template>
+      </div>
+    </template>
+  </div>
+</template>

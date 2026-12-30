@@ -49,7 +49,9 @@ export default defineConfig({
   plugins: [
     lwcTemplateIds(),
     lwc({
-      include: ['src/**'],
+      include: ['src/modules/**'],
+      // Vite's dev server has no rollup `input`, so the plugin needs an explicit root.
+      rootDir: '.',
       modules: [{ dir: 'src/modules' }]
     })
   ],

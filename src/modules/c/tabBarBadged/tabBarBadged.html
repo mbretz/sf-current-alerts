@@ -1,0 +1,64 @@
+<template>
+  <ul
+    class="slds-tabs_default__nav"
+    role="tablist"
+    aria-label={tablistLabel}
+    onkeydown={handleKeyDown}
+    onclick={handleInsideClick}
+  >
+    <template for:each={tabs} for:item="tab">
+      <li key={tab.value} class={tab.itemClass} role="presentation" title={tab.label} data-tab data-value={tab.value}>
+        <a
+          class="slds-tabs_default__link"
+          role="tab"
+          href="#"
+          tabindex={tab.tabIndex}
+          aria-selected={tab.ariaSelected}
+          data-value={tab.value}
+          onclick={handleClick}
+        >
+          <span>{tab.label}</span>
+          <template lwc:if={tab.showBadge}>
+            <c-badge class="slds-m-left_x-small" label={tab.badgeCount} variant={tab.badgeVariant}></c-badge>
+          </template>
+        </a>
+      </li>
+    </template>
+
+    <!-- "More" tab: always laid out so it can be measured, only visible while tabs overflow. -->
+    <li
+      class="slds-tabs_default__item slds-tabs_default__overflow-button slds-no-flex"
+      role="presentation"
+      style={overflowStyle}
+      data-overflow
+    >
+      <div class={triggerClass}>
+        <button
+          type="button"
+          class="slds-button slds-button_reset slds-align-top"
+          aria-haspopup="true"
+          aria-expanded={menuExpanded}
+          data-more
+          onclick={toggleMenu}
+        >
+          <span>More</span>
+          <c-icon name="chevrondown" variant="default" class="slds-m-left_xx-small"></c-icon>
+        </button>
+        <div class="slds-dropdown slds-dropdown_right">
+          <ul role="menu" aria-label="More tabs">
+            <template for:each={overflowTabs} for:item="tab">
+              <li key={tab.value} class="slds-dropdown__item" role="presentation">
+                <a href="#" role="menuitem" tabindex="-1" data-value={tab.value} onclick={handleMenuItemClick}>
+                  <span class="slds-truncate" title={tab.label}>{tab.label}</span>
+                  <template lwc:if={tab.showBadge}>
+                    <c-badge class="slds-m-left_small" label={tab.badgeCount} variant={tab.badgeVariant}></c-badge>
+                  </template>
+                </a>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ul>
+</template>

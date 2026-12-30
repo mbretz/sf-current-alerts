@@ -1,0 +1,22 @@
+<template>
+  <article class="slds-card ca-card">
+    <div class="slds-card__header slds-grid">
+      <c-card-header heading="Current Alerts" icon-category="action" icon-name="announcement"></c-card-header>
+    </div>
+    <div class="slds-card__body slds-card__body_inner">
+      <c-tabs-badged tablist-label="Alert categories" active-tab-value="branch">
+        <template for:each={tabs} for:item="tab">
+          <c-tab-badged
+            key={tab.value}
+            value={tab.value}
+            label={tab.label}
+            badge-count={tab.count}
+            badge-variant={tab.badgeVariant}
+          >
+            <c-alert-list alerts={tab.alerts}></c-alert-list>
+          </c-tab-badged>
+        </template>
+      </c-tabs-badged>
+    </div>
+  </article>
+</template>

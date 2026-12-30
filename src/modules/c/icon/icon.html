@@ -1,0 +1,10 @@
+<template>
+  <span class={wrapperClasses}>
+    <svg class={classes} aria-hidden="true">
+      <use href={href}></use>
+    </svg>
+    <template lwc:if={alternativeText}>
+      <span class="slds-assistive-text">{alternativeText}</span>
+    </template>
+  </span>
+</template>

@@ -3,4 +3,22 @@
 /* Design caps the card at 700px. SLDS width utilities are percentage-based. */
 .ca-card {
   max-width: 700px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Only the active tab panel scrolls, so the header and tab bar stay put. Every ancestor
+   between the card and the panel has to be a shrinkable flex column for that to work. */
+.ca-card > .slds-card__body,
+.ca-card c-tabs-badged,
+.ca-card .slds-tabs_default {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ca-card .slds-tabs_default__content {
+  min-height: 0;
+  overflow-y: auto;
 }
